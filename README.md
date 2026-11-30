@@ -87,7 +87,7 @@ inválidas reales. Las 1 586 capturas inválidas de entrenamiento son, entonces,
 validación y prueba no hay tope ni sintéticas.
 
 La prueba tiene 13 972 fotos y no las 6 000 verificadas que preveía la planificación porque no se usaron etiquetas
-débiles: todas las fotos se revisaron a mano, así que la prueba son todas las fotos verificadas de sus 112 locales.
+débiles: todas las fotos reales se revisaron a mano (las sintéticas se generan automáticamente y solo entrenan), así que la prueba son todas las fotos verificadas de sus 112 locales.
 
 ### Auditoría ciega de las etiquetas
 
@@ -155,8 +155,9 @@ Entre corchetes va el intervalo de Wilson al 95 %. Los umbrales de la tabla 5.7 
   A la vista, las 32 que no reconoce son casi todas fotos movidas o inclinadas en las que todavía se distingue una
   percha o un mueble, y encuadres al piso o al techo con algo de percha. El modelo responde a lo que se ve y no a la
   calidad de la toma.
-- **Arquitecturas (hipótesis 5.8).** ResNet-50 no supera a MobileNetV3: la diferencia de F1-macro es −0.017, con
-  IC 95 % [−0.039, +0.011] por bootstrap sobre locales. Además incumple el recall macro y pesa 23 MB en su formato más
+- **Arquitecturas (hipótesis 5.8).** No encontré una diferencia significativa entre ResNet-50 y MobileNetV3: la
+  diferencia de F1-macro es −0.017, con IC 95 % [−0.039, +0.011] por bootstrap sobre locales, que incluye el cero,
+  así que tampoco se demostró que ResNet-50 sea inferior. Además incumple el recall macro y pesa 23 MB en su formato más
   chico, sobre el límite de 20 MB.
 - **Por clase** (MobileNetV3). El recall más bajo entre los muebles es el de lateral, 0.844 [0.814, 0.870]: uno de
   cada diez laterales sale como exhibidor de piso. Los otros cuatro están entre 0.918 y 0.989.

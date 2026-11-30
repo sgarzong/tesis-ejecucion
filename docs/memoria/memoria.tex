@@ -145,11 +145,12 @@ mercaderista declaró. Las dos fuentes se capturan con la misma aplicación de c
 local en la esquina inferior derecha.
 
 Ninguna fotografía traía etiqueta. La planificación preveía propagar etiquetas débiles desde la maestra de
-convenios~\cite{northcutt2021} y verificar a mano unas 6\,000 imágenes. Se descartó: todas las fotografías se
-revisaron a mano, en una herramienta propia que presenta páginas de 24 fotografías con una clase sugerida por un
-clasificador auxiliar, independiente de los modelos evaluados. Tras la revisión y la deduplicación, el conjunto
-tiene 68\,254 fotografías de 563 locales: 55\,338 del histórico, 10\,830 de ODK y 2\,086 capturas inválidas
-sintéticas.
+convenios, al estilo de la supervisión débil~\cite{ratner2017snorkel}, y verificar a mano unas 6\,000 imágenes. Se
+descartó: todas las fotografías reales, del histórico y de ODK, se revisaron a mano, en una herramienta propia que
+presenta páginas de 24 fotografías con una clase sugerida por un clasificador auxiliar, independiente de los modelos
+evaluados. Las capturas inválidas sintéticas no pasan por esa revisión: se generan automáticamente y su etiqueta
+viene dada por construcción. Tras la revisión y la deduplicación, el conjunto tiene 68\,254 fotografías de 563
+locales: 55\,338 del histórico, 10\,830 de ODK y 2\,086 capturas inválidas sintéticas.
 
 \textbf{Capturas inválidas.} Los mercaderistas están entrenados para no tomarlas, y el histórico aporta dos. Las
 276 reales del conjunto vienen de tres fuentes: las que la revisión manual encontró en formularios de ODK, un
@@ -316,8 +317,9 @@ usa de todos modos.
 La tabla~\ref{tab:formatos} reúne los resultados sobre las 13\,972 fotografías de prueba. En float32,
 MobileNetV3-Large alcanza un F1-macro de 0.920 y EfficientNet-B0, de 0.919; ResNet-50 queda en 0.903. La
 diferencia entre ResNet-50 y MobileNetV3-Large es $-0.017$, con intervalo de confianza al 95\% de
-$[-0.039, +0.011]$ por bootstrap~\cite{efron1979} que remuestrea locales: la línea base no supera a la arquitectura
-eficiente. Además incumple el recall-macro (0.884) y pesa 23~MB en su formato más chico. El control sin máscara
+$[-0.039, +0.011]$ por bootstrap~\cite{efron1979} que remuestrea locales. El intervalo incluye el cero, así que no se
+encontró una diferencia estadísticamente significativa entre las dos: no se demostró que ResNet-50 sea inferior ni
+superior a MobileNetV3-Large. Además incumple el recall-macro (0.884) y pesa 23~MB en su formato más chico. El control sin máscara
 obtiene 0.929, de modo que la superposición aporta cerca de un punto de F1-macro que el modelo desplegado no debe
 usar.
 
@@ -558,9 +560,11 @@ eficientes incumple la degradación. Como preveía la regla, no se recomienda ni
 
 \section{Conclusiones y trabajo futuro}
 
-\textbf{Primera pregunta.} La arquitectura convencional no supera a las eficientes. ResNet-50 obtiene un F1-macro
-de 0.903, frente a 0.920 de MobileNetV3-Large y 0.919 de EfficientNet-B0, y la diferencia no es significativa.
-Pesa además más que el límite en todos sus formatos.
+\textbf{Primera pregunta.} No se encontró una diferencia estadísticamente significativa entre la arquitectura
+convencional y las eficientes. ResNet-50 obtiene un F1-macro de 0.903, frente a 0.920 de MobileNetV3-Large y 0.919
+de EfficientNet-B0; el intervalo al 95\% de la diferencia con MobileNetV3-Large, $[-0.039, +0.011]$, incluye el
+cero, de modo que tampoco se demostró que ResNet-50 sea inferior. Pesa además más que el límite en todos sus
+formatos.
 
 \textbf{Segunda pregunta.} La cuantización completa a int8 no es utilizable en las arquitecturas eficientes:
 cuesta 0.325 de F1-macro en MobileNetV3-Large y 0.081 en EfficientNet-B0, contra un margen de 0.02. Reduce el
@@ -680,8 +684,8 @@ methods for efficient neural network inference,'' arXiv:2103.13630, 2021.
 \bibitem{hinton2015} G. Hinton, O. Vinyals y J. Dean, ``Distilling the knowledge in a neural network,''
 arXiv:1503.02531, 2015.
 
-\bibitem{northcutt2021} C. G. Northcutt, L. Jiang e I. L. Chuang, ``Confident learning: Estimating uncertainty in
-dataset labels,'' \emph{Journal of Artificial Intelligence Research}, vol. 70, pp. 1373--1411, 2021.
+\bibitem{ratner2017snorkel} A. Ratner, S. H. Bach, H. Ehrenberg, J. Fries, S. Wu y C. Ré, ``Snorkel: Rapid
+training data creation with weak supervision,'' \emph{Proc. VLDB Endowment}, vol. 11, no. 3, pp. 269--282, 2017.
 
 \bibitem{wilson1927} E. B. Wilson, ``Probable inference, the law of succession, and statistical inference,''
 \emph{Journal of the American Statistical Association}, vol. 22, no. 158, pp. 209--212, 1927.
