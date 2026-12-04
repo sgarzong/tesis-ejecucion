@@ -1,60 +1,346 @@
-% Memoria del proyecto de titulación, en formato de congreso IEEE (planificación, sección 6).
+% Memoria del proyecto de titulación sobre la plantilla obligatoria del programa (Template_IEEE_MMIA_MSDS_USFQ):
+% su preámbulo y sus páginas iniciales, en español. Lo que va en rojo lo completa o verifica el autor.
 % Las cifras salen del README del repositorio, de notebooks/entrenar_tesis.ipynb y de docs/memoria/figuras.py,
 % que también genera las dos figuras. Compilar con pdflatex (dos pasadas) o en Overleaf; no usa BibTeX.
 % En este computador: & "$env:LOCALAPPDATA\Programs\MiKTeX\miktex\bin\x64\pdflatex.exe" memoria.tex (desde docs/memoria)
-\documentclass[conference]{IEEEtran}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[spanish,es-tabla,es-nodecimaldot,es-nolayout]{babel}  % sin el diseño español: manda IEEEtran
-\usepackage{amsmath}
-\usepackage{graphicx}
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[journal]{IEEEtran}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-nolayout]{babel}  % la plantilla trae english; el documento va en español
+\usepackage{amsmath,amssymb, graphicx}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+
+\usepackage{ragged2e} % Para el entorno justify
+
+
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{3} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[R]{\scriptsize\thepage}
+
+\newenvironment{customfontsize}{
+    \fontsize{12}{14}\selectfont
+}{}
+
+% Paquetes de esta memoria, además de los de la plantilla.
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{cite}
-\usepackage{url}
 
 \renewcommand{\IEEEkeywordsname}{Palabras clave}
 \newcommand{\clase}[1]{\textit{#1}}
 \hyphenation{Efficient-Net Res-Net Tensor-Flow}
 
+\newcommand{\titulo}{Evaluación del compromiso entre desempeño predictivo y eficiencia computacional en la
+clasificación automática de muebles de exhibición de punto de venta sobre dispositivos móviles de gama baja}
+\newcommand{\autor}{Sebastián Andrés Garzón García}
+
+% El resumen va en la página de resumen y en el artículo.
+\newcommand{\resumen}{Los mercaderistas de Industrias Ales fotografían cada mueble de exhibición contratado en las
+cadenas de autoservicio como evidencia del convenio comercial. Este trabajo evalúa si un clasificador de imágenes
+puede verificar esa evidencia en el propio teléfono, un Honor X6b de gama baja, sin conexión. Se comparan ResNet-50,
+MobileNetV3-Large y EfficientNet-B0, entrenadas por transferencia con 40\,759 fotografías y evaluadas sobre
+13\,972 fotografías de 112 locales que los modelos no vieron, en siete clases: cinco tipos de mueble y dos
+categorías de rechazo. MobileNetV3-Large alcanza un F1-macro de 0.920 y no difiere de forma significativa de
+ResNet-50 (0.903), que además excede el límite de tamaño. La cuantización completa a int8 degrada las arquitecturas
+eficientes hasta en 0.325 de F1-macro, mientras que float16 conserva el desempeño con la mitad del tamaño. En el
+dispositivo, el prototipo clasifica una fotografía en 71~ms de mediana con 175~MB de memoria pico. Ninguna
+configuración cumple todos los criterios de viabilidad fijados de antemano: el recall de captura inválida es 0.644
+sobre 90 capturas reales, frente al 0.90 exigido. Se muestra además que restringir la decisión a los muebles
+contratados convierte discrepancias en coincidencias. La decisión se corrige con un umbral calibrado en validación,
+con el que se detectan 67 de 73 errores reales de campo con 3.0\% de falsas alarmas.}
+\newcommand{\palabrasclave}{clasificación de imágenes, aprendizaje por transferencia, cuantización
+post-entrenamiento, inferencia en el dispositivo, TensorFlow Lite, retail}
+
+\author{}
+\date{}
+
 \begin{document}
+\onecolumn
+\thispagestyle{empty} % Eliminar numeración en la primera página
 
-\title{Evaluación del compromiso entre desempeño predictivo y eficiencia computacional en la clasificación
-automática de muebles de exhibición de punto de venta sobre dispositivos móviles de gama baja}
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont UNIVERSIDAD SAN FRANCISCO DE QUITO USFQ}\\
+\vspace{40pt}
+\textbf{\fontsize{14}{16}\selectfont Colegio de Posgrados}\\
+\vspace{90pt}
+\textbf{\fontsize{14}{16}\selectfont \titulo}\\
+\vspace{60pt}
+\textbf{\fontsize{14}{16}\selectfont Proyecto de Titulación}\\
+\vspace{90pt}
+\textbf{\fontsize{18}{20}\selectfont \autor}\\
+\vspace{70pt}
+\textbf{\fontsize{16}{18}\selectfont Ricardo Flores Moyano, Ph.D.}\\
+\vspace{15pt}
+\textbf{\fontsize{16}{18}\selectfont Director de Trabajo de Titulación}\\
+\vspace{90pt}
+\fontsize{12}{14}\selectfont Trabajo de titulación de posgrado presentado como requisito para la obtención del título de Magíster en Ciencia de Datos
+\vspace{40pt}
+\end{center}
 
-% Pendiente del autor: correo de contacto y la forma en que el programa pide nombrar al tutor.
-\author{\IEEEauthorblockN{Sebastián Garzón}
-\IEEEauthorblockA{Maestría en Ciencia de Datos, Colegio de Posgrados\\
-Universidad San Francisco de Quito USFQ\\
-Quito, Ecuador}
-\and
-\IEEEauthorblockN{Ricardo Flores Moyano}
-\IEEEauthorblockA{Tutor\\
-Universidad San Francisco de Quito USFQ\\
-Quito, Ecuador}}
+\begin{center}
+\fontsize{12}{14}\selectfont Quito, 18 de diciembre de 2026
+\end{center}
 
+\newpage
+
+\begin{center}
+\textbf{\fontsize{18}{16}\selectfont UNIVERSIDAD SAN FRANCISCO DE QUITO USFQ}\\
+\vspace{10pt}
+\textbf{\fontsize{18}{16}\selectfont COLEGIO DE POSGRADOS}\\
+\vspace{20pt}
+\textbf{\fontsize{14}{16}\selectfont HOJA DE APROBACIÓN DE TRABAJO DE TITULACIÓN}\\
+\vspace{10pt}
+\textbf{\fontsize{14}{16}\selectfont \titulo}\\
+\vspace{10pt}
+\textbf{\fontsize{14}{16}\selectfont \autor}
+\end{center}
+\vspace{20pt}
+
+\begin{customfontsize}
+Nombre del Director del Programa:\hspace{3cm}Felipe Grijalva\\
+Título académico:\hspace{6.2cm}Ph.D. en Ingeniería Eléctrica\\
+Director del programa de:\hspace{4.7cm}Ciencia de Datos
+\vspace{30pt}
+\\Nombre del Decano del colegio Académico:\hspace{1.6cm}Eduardo Alba\\
+Título académico:\hspace{6.2cm}Doctor en Ciencias Matemáticas\\
+Decano del Colegio:\hspace{5.8cm}Ciencias e Ingenierías
+\vspace{30pt}
+\\Nombre del Decano del Colegio de Posgrados:\hspace{1cm}Dario Niebieskikwiat\\
+Título académico:\hspace{6.1cm}Doctor en Física
+
+\end{customfontsize}
+
+\begin{center}
+\vfill % la plantilla usa 350pt, que con este título desborda la página
+\textbf{\fontsize{14}{16}\selectfont Quito, diciembre 2026}
+\end{center}
+
+\newpage
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont © DERECHOS DE AUTOR}\\
+\vspace{10pt}
+\end{center}
+
+\fontsize{12}{14}\selectfont
+{
+\setlength{\parindent}{3em}
+\hspace{1pt}
+
+Por medio del presente documento certifico que he leído todas las Políticas y Manuales de la Universidad San Francisco de Quito USFQ, incluyendo la Política de Propiedad Intelectual USFQ, y estoy de acuerdo con su contenido, por lo que los derechos de propiedad intelectual del presente trabajo quedan sujetos a lo dispuesto en esas Políticas.
+
+Asimismo, autorizo a la USFQ para que realice la digitalización y publicación de este trabajo en el repositorio virtual, de conformidad a lo dispuesto en la Ley Orgánica de Educación Superior del Ecuador.
+}
+
+\begin{customfontsize}
+\vspace{30pt}
+
+Nombre del estudiante:\hspace{4cm}\autor\\
+\vspace{30pt}
+
+% El código y la cédula no se versionan: van en datos_personales.tex (en .gitignore), con
+% \newcommand{\codigo}{...} y \newcommand{\cedula}{...}. Ese archivo se sube a Overleaf junto con este.
+\IfFileExists{datos_personales.tex}{\input{datos_personales.tex}}{%
+  \newcommand{\codigo}{\textcolor{red}{\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_}}%
+  \newcommand{\cedula}{\textcolor{red}{\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_}}}
+
+Código de estudiante:\hspace{4.2cm}\codigo\\
+\vspace{30pt}
+
+C.I.:\hspace{7.3cm}\cedula\\
+\vspace{30pt}
+
+Lugar y fecha:\hspace{5.4cm}Quito, 18 de diciembre de 2026.
+
+\end{customfontsize}
+
+
+\newpage
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont ACLARACIÓN PARA PUBLICACIÓN}\\
+\end{center}
+\vspace{10pt}
+
+\fontsize{12}{14}\selectfont \textbf{Nota:} El presente trabajo, en su totalidad o cualquiera de sus partes, no debe ser considerado como una publicación, incluso a pesar de estar disponible sin restricciones a través de un repositorio institucional. Esta declaración se alinea con las prácticas y recomendaciones presentadas por el Committee on Publication Ethics COPE descritas por Barbour et al. (2017) Discussion document on best practice for issues around theses publishing, disponible en \url{http://bit.ly/COPETheses}.
+\vspace{10pt}
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont UNPUBLISHED DOCUMENT}\\
+\end{center}
+\vspace{10pt}
+\fontsize{12}{14}\selectfont \textbf{Note:} The following graduation project is available through Universidad San Francisco de Quito USFQ institutional repository. Nonetheless, this project -- in whole or in part -- should not be considered a publication. This statement follows the recommendations presented by the Committee on Publication Ethics COPE described by Barbour et al. (2017) Discussion document on best practice for issues around theses publishing available on \url{http://bit.ly/COPETheses}.
+
+\newpage
+
+% La dedicatoria es opcional y se omite.
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont AGRADECIMIENTOS}\\
+\end{center}
+\vspace{10pt}
+\fontsize{12}{14}\selectfont
+
+{
+\setlength{\parindent}{3em}
+\hspace{1pt}
+
+A Industrias Ales C.A., por el acceso a las fotografías de sus mercaderistas, a las maestras de muebles y al
+formulario de ODK con que se hizo este trabajo. A mi tutor, Ricardo Flores Moyano, por sus revisiones. A la
+persona que clasificó a ciegas la muestra de la auditoría de etiquetas.
+
+}
+\newpage
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont RESUMEN}\\
+\vspace{10pt}
+\end{center}
+\fontsize{12}{14}\selectfont
+{
+\setlength{\parindent}{3em}
+\hspace{1pt}
+\resumen\\
+}
+\vspace{10pt}
+\begin{center}
+\textbf{\fontsize{12}{14}\selectfont Palabras clave:} \palabrasclave.
+\end{center}
+
+\newpage
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont ABSTRACT}\\
+\end{center}
+\vspace{10pt}
+\fontsize{12}{14}\selectfont
+{
+\setlength{\parindent}{3em}
+\hspace{1pt}
+Merchandisers at Industrias Ales photograph every contracted display fixture in supermarket chains as evidence of
+the commercial agreement. This work evaluates whether an image classifier can verify that evidence on the phone
+itself, a low-end Honor X6b, offline. ResNet-50, MobileNetV3-Large and EfficientNet-B0 are compared, trained by
+transfer learning on 40,759 photographs and evaluated on 13,972 photographs from 112 stores that the models did not
+see, across seven classes: five fixture types and two rejection categories. MobileNetV3-Large reaches a macro-F1 of
+0.920 and does not differ significantly from ResNet-50 (0.903), which also exceeds the size limit. Full int8
+quantization degrades the efficient architectures by up to 0.325 macro-F1, whereas float16 preserves performance at
+half the size. On the device, the prototype classifies a photograph in a median of 71~ms with 175~MB of peak memory.
+No configuration meets all the viability criteria set in advance: the recall of invalid captures is 0.644 on 90
+real captures, against the required 0.90. It is also shown that restricting the decision to the contracted fixtures
+turns mismatches into matches. The decision is corrected with a threshold calibrated on validation, which detects
+67 of 73 real field errors with 3.0\% false alarms.\\
+
+}
+\vspace{10pt}
+\begin{center}
+\textbf{\fontsize{12}{14}\selectfont Key words:} image classification, transfer learning, post-training
+quantization, on-device inference, TensorFlow Lite, retail.
+\end{center}
+
+
+\newpage
+
+\begin{center}
+\textbf{\fontsize{14}{16}\selectfont TABLA DE CONTENIDO}
+\end{center}
+
+\renewcommand{\contentsname}{}
+\begin{customfontsize}
+    \tableofcontents
+\end{customfontsize}
+
+
+\newpage
+
+\begin{center}
+    \textbf{\fontsize{14}{16}\selectfont ÍNDICE DE TABLAS}
+\end{center}
+
+\renewcommand{\listtablename}{} % Remove "List of Tables" title
+
+\begin{customfontsize}
+    \listoftables
+\end{customfontsize}
+
+
+\newpage
+\begin{center}
+    \textbf{\fontsize{14}{16}\selectfont ÍNDICE DE FIGURAS}
+\end{center}
+
+\renewcommand{\listfigurename}{} % Remove "List of Tables" title
+
+
+\begin{customfontsize}
+    \listoffigures
+\end{customfontsize}
+
+\newpage
+\twocolumn
+
+\title{\titulo}
+
+\author{Sebastián~Andrés~Garzón~García and Ricardo~Flores~Moyano%
+\thanks{S. Garzón es estudiante de la Maestría en Ciencia de Datos del Colegio de Posgrados de la Universidad San
+Francisco de Quito USFQ, Quito, Ecuador. R. Flores Moyano es el director de este trabajo de titulación en la misma
+universidad.}%
+}
+
+\fontsize{10}{12}\selectfont
 \maketitle
 
 \begin{abstract}
-Los mercaderistas de Industrias Ales fotografían cada mueble de exhibición contratado en las cadenas de autoservicio
-como evidencia del convenio comercial. Este trabajo evalúa si un clasificador de imágenes puede verificar esa
-evidencia en el propio teléfono, un Honor X6b de gama baja, sin conexión. Se comparan ResNet-50, MobileNetV3-Large y
-EfficientNet-B0, entrenadas por transferencia con 40\,759 fotografías y evaluadas sobre 13\,972 fotografías de 112
-locales que los modelos no vieron, en siete clases: cinco tipos de mueble y dos categorías de rechazo.
-MobileNetV3-Large alcanza un F1-macro de 0.920 y no difiere de forma significativa de ResNet-50 (0.903), que además
-excede el límite de tamaño. La cuantización completa a int8 degrada las arquitecturas eficientes hasta en 0.325 de
-F1-macro, mientras que float16 conserva el desempeño con la mitad del tamaño. En el dispositivo, el prototipo
-clasifica una fotografía en 71~ms de mediana con 175~MB de memoria pico. Ninguna configuración cumple todos los
-criterios de viabilidad fijados de antemano: el recall de captura inválida es 0.644 sobre 90 capturas reales, frente
-al 0.90 exigido. Se muestra además que restringir la decisión a los muebles contratados convierte discrepancias en
-coincidencias. La decisión se corrige con un umbral calibrado en validación, con el que se detectan 67 de 73
-errores reales de campo con 3.0\% de falsas alarmas.
+\resumen
 \end{abstract}
 
 \begin{IEEEkeywords}
-clasificación de imágenes, aprendizaje por transferencia, cuantización post-entrenamiento, inferencia en el
-dispositivo, TensorFlow Lite, retail
+\palabrasclave
 \end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
 
 \section{Introducción}
 
@@ -560,11 +846,10 @@ eficientes incumple la degradación. Como preveía la regla, no se recomienda ni
 
 \section{Conclusiones y trabajo futuro}
 
-\textbf{Primera pregunta.} No se encontró una diferencia estadísticamente significativa entre la arquitectura
-convencional y las eficientes. ResNet-50 obtiene un F1-macro de 0.903, frente a 0.920 de MobileNetV3-Large y 0.919
-de EfficientNet-B0; el intervalo al 95\% de la diferencia con MobileNetV3-Large, $[-0.039, +0.011]$, incluye el
-cero, de modo que tampoco se demostró que ResNet-50 sea inferior. Pesa además más que el límite en todos sus
-formatos.
+\textbf{Primera pregunta.} No se encontró una diferencia estadísticamente significativa entre ResNet-50 y
+MobileNetV3-Large, dado que el intervalo de confianza del 95\% de la diferencia, $[-0.039, +0.011]$, incluye el
+cero. EfficientNet-B0 presentó un F1-macro similar (0.919), aunque no se realizó una comparación inferencial
+específica con ResNet-50 (0.903). ResNet-50 pesa además más que el límite en todos sus formatos.
 
 \textbf{Segunda pregunta.} La cuantización completa a int8 no es utilizable en las arquitecturas eficientes:
 cuesta 0.325 de F1-macro en MobileNetV3-Large y 0.081 en EfficientNet-B0, contra un margen de 0.02. Reduce el

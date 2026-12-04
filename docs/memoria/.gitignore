@@ -2,3 +2,8 @@
 *.log
 *.out
 *.synctex.gz
+datos_personales.tex
+memoria.pdf
+*.toc
+*.lof
+*.lot

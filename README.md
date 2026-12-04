@@ -17,7 +17,7 @@ clases** para alertar, en el mismo teléfono, cuando la evidencia no sirve:
 
 ```
 docs/planificacion_v4.md      la planificación aprobada: objetivos, métricas, umbrales (tabla 5.7) y cronograma
-docs/memoria/                 la memoria en formato de congreso IEEE (memoria.tex, borrador) y el script de sus figuras
+docs/memoria/                 la memoria sobre la plantilla IEEE del programa (memoria.tex) y el script de sus figuras
 notebooks/
   entrenar_tesis.ipynb        la tesis: entrenamiento, cuantización y análisis, con los resultados
   proyecto_ml.ipynb           el proyecto del curso: EDA, transfer learning con regresión logística, validación agrupada
